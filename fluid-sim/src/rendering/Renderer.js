@@ -2,6 +2,7 @@ import { Application, Graphics } from "pixi.js";
 import { particles } from "../simulation/ParticleManager";
 import { UpdateParticleList } from "../simulation/ParticleManager";
 import { ArrangeParticlePositions } from "../simulation/ParticleManager";
+import { Simulation } from "../simulation/Simulation";
 
 let app = null;
 let boundingBox = null;
@@ -13,20 +14,31 @@ let height = 720;
 export let boundingBoxWidth = 0;
 export let boundingBoxHeight = 0;
 
+export let left = 0;
+export let right = 0;
+
+export let top = 0;
+export let bottom = 0;
+
+export let deltaTime = 0;
+
+let simulating = false;
+
 function Update(ticker){
-    const deltaTime = ticker.deltaMS / 1000;
+    if (!simulating) return;
+
+    deltaTime = ticker.deltaMS / 1000;
+
+    Simulation();
 }
 
-export function UpdateParticleCountRenderer(newParticleCount){
-    if (app === null) return;
+export function StartSimulation(){
+    simulating = true;
+    console.log("Simulating");
+}
 
-    UpdateParticleList(newParticleCount);
-
-    for (const particle of particles) {
-        if (particle.graphics.parent === null) {
-            app.stage.addChild(particle.graphics);
-        }
-    }
+export function PauseSimulation(){
+    simulating = false;
 }
 
 export async function initializeRenderer(container){
@@ -58,6 +70,18 @@ export async function initializeRenderer(container){
     UpdateBoundingBox(0, 0);
 }
 
+export function UpdateParticleCountRenderer(newParticleCount){
+    if (app === null) return;
+
+    UpdateParticleList(newParticleCount);
+
+    for (const particle of particles) {
+        if (particle.graphics.parent === null) {
+            app.stage.addChild(particle.graphics);
+        }
+    }
+}
+
 export function destroyRenderer() {
     generation++;
 
@@ -84,6 +108,12 @@ export function UpdateBoundingBox(width, height){
         width: 2,
         alignment: 0
     });
+
+    left   = boundingBox.x - boundingBoxWidth / 2;
+    right  = boundingBox.x + boundingBoxWidth / 2;
+
+    top    = boundingBox.y - boundingBoxHeight / 2;
+    bottom = boundingBox.y + boundingBoxHeight / 2;
 
     ArrangeParticlePositions();
 }

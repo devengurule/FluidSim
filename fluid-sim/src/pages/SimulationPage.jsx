@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { useState } from 'react';
-import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer } from "../rendering/Renderer";
+import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation } from "../rendering/Renderer";
 
-function Simulation(){
+function SimulationPage(){
     const containerRef = useRef(null);
 
     const [width, setWidth] = useState(0);
@@ -72,7 +72,15 @@ function Simulation(){
                     />
                 </label>
             </div>
-
+            
+            <div>
+                <button onClick={StartSimulation} className="button">
+                    Start
+                </button>
+                <button onClick={PauseSimulation} className="button">
+                    Pause
+                </button>
+            </div>
             
 
             <Link to="/" className="button">
@@ -82,4 +90,4 @@ function Simulation(){
     )
 }
 
-export default Simulation;
+export default SimulationPage;

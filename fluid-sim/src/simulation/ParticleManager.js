@@ -4,14 +4,14 @@ import { boundingBoxWidth, boundingBoxHeight } from "../rendering/Renderer";
 export let particles = [];
 
 const padding = 2;
-const radius = 5;
+export const radius = 5;
 
 export function UpdateParticleList(newParticleCount){
 
     if (newParticleCount > particles.length) {
         // Add particles to end of array
         for (let i = particles.length; i < newParticleCount; i++){
-            const particle = new Particle(0, 0, radius, 1);
+            const particle = new Particle(0, 0, radius, 0, 1);
             particles.push(particle);
         }
     }

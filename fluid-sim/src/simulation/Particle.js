@@ -1,10 +1,11 @@
 import { Graphics } from "pixi.js";
 
 export class Particle{
-    constructor(x, y, radius, mass){
+    constructor(x, y, radius, velocity, mass){
         this.x = x;
         this.y = y;
         this.radius = radius;
+        this.velocity = velocity;
         this.mass = mass;
 
         this.graphics = new Graphics();

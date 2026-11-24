@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-function Home(){
+function HomePage(){
     return(
         <div className="container">
             <h1>Fluid Sim</h1>
@@ -14,4 +14,4 @@ function Home(){
     )
 }
 
-export default Home;
+export default HomePage;
