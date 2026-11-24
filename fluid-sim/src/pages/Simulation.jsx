@@ -1,25 +1,32 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { useState } from 'react';
-import { initializeRenderer, destroyRenderer, UpdateBoundingBox } from "../rendering/Renderer";
+import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer } from "../rendering/Renderer";
 
 function Simulation(){
     const containerRef = useRef(null);
 
-    const [width, setWidth] = useState(100);
-    const [height, setHeight] = useState(50);
+    const [width, setWidth] = useState(0);
+    const [height, setHeight] = useState(0);
+    const [particleCount, setParticleCount] = useState(0);
 
     useEffect(initalize, []);
 
     useEffect(UpdateBoundingBoxDimensions, [width, height]);
 
+    useEffect(UpdateParticleCount, [particleCount]);
+
     function UpdateBoundingBoxDimensions() {
-        UpdateBoundingBox(width, height)
+        UpdateBoundingBox(width, height);
+    }
+
+    function UpdateParticleCount(){
+        UpdateParticleCountRenderer(particleCount);
     }
 
     function initalize(){
         initializeRenderer(containerRef.current);
-        
+
         return destroyRenderer;
     }
 
@@ -51,6 +58,17 @@ function Simulation(){
                         min="0"
                         value={height}
                         onChange={(e) => setHeight(Number(e.target.value))}
+                    />
+                </label>
+
+                <label>
+                    Particle Count:
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        value={particleCount}
+                        onChange={(e) => setParticleCount(Number(e.target.value))}
                     />
                 </label>
             </div>

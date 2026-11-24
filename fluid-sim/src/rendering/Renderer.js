@@ -1,22 +1,41 @@
 import { Application, Graphics } from "pixi.js";
+import { particles } from "../simulation/ParticleManager";
+import { UpdateParticleList } from "../simulation/ParticleManager";
+import { ArrangeParticlePositions } from "../simulation/ParticleManager";
 
 let app = null;
 let boundingBox = null;
 let generation = 0;
 
-let simWidth = 800;
-let simHeight = 500;
+let width = 1280;
+let height = 720;
 
-let boxWidth = 100;
-let boxHeight = 50;
+export let boundingBoxWidth = 0;
+export let boundingBoxHeight = 0;
+
+function Update(ticker){
+    const deltaTime = ticker.deltaMS / 1000;
+}
+
+export function UpdateParticleCountRenderer(newParticleCount){
+    if (app === null) return;
+
+    UpdateParticleList(newParticleCount);
+
+    for (const particle of particles) {
+        if (particle.graphics.parent === null) {
+            app.stage.addChild(particle.graphics);
+        }
+    }
+}
 
 export async function initializeRenderer(container){
     const currentGeneration = ++generation;
     const newApp = new Application();
 
     await newApp.init({
-        width: simWidth,
-        height: simHeight,
+        width: width,
+        height: height,
         backgroundAlpha: 0
     });
 
@@ -29,12 +48,14 @@ export async function initializeRenderer(container){
     container.appendChild(app.canvas);
 
     boundingBox = new Graphics();
-    boundingBox.x = 400;
-    boundingBox.y = 250;
+    boundingBox.x = width / 2;
+    boundingBox.y = height / 2;
 
     app.stage.addChild(boundingBox);
 
-    UpdateBoundingBox(100, 50);
+    app.ticker.add(Update);
+
+    UpdateBoundingBox(0, 0);
 }
 
 export function destroyRenderer() {
@@ -53,6 +74,9 @@ export function UpdateBoundingBox(width, height){
 
     boundingBox.clear();
 
+    boundingBoxWidth = width;
+    boundingBoxHeight = height;
+
     boundingBox.rect(-width / 2, -height / 2, width, height);
 
     boundingBox.stroke({
@@ -60,4 +84,6 @@ export function UpdateBoundingBox(width, height){
         width: 2,
         alignment: 0
     });
+
+    ArrangeParticlePositions();
 }
