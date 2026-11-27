@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useState } from 'react';
 import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation, UpdateConfigValues } from "../rendering/Renderer";
 import { Config } from "../config";
+import { Vector2 } from "../simulation/Vector2";
 
 function SimulationPage(){
     const containerRef = useRef(null);
@@ -12,6 +13,10 @@ function SimulationPage(){
     const [particleCount, setParticleCount] = useState(0);
     const [padding, setPadding] = useState(Config.PADDING);
     const [restitution, setRestitution] = useState(Config.RESTITUTION);
+    const [gravityX, setGravityX] = useState(Config.GRAVITY.x);
+    const [gravityY, setGravityY] = useState(Config.GRAVITY.y);
+
+    const gravity = new Vector2(gravityX, gravityY);
 
     useEffect(initalize, []);
 
@@ -30,7 +35,7 @@ function SimulationPage(){
     }
 
     function UpdateConfig(){
-        UpdateConfigValues(restitution, padding)
+        UpdateConfigValues(restitution, padding, gravity)
     }
 
     function initalize(){
@@ -105,6 +110,24 @@ function SimulationPage(){
                         max="1"
                         value={restitution}
                         onChange={(e) => setRestitution(Number(e.target.value))}
+                    />
+                </label>
+                <label>
+                    Gravity X:
+                    <input
+                        type="number"
+                        step="0"
+                        value={gravityX}
+                        onChange={(e) => setGravityX(Number(e.target.value))}
+                    />
+                </label>
+                <label>
+                    Gravity Y:
+                    <input
+                        type="number"
+                        step="0"
+                        value={gravityY}
+                        onChange={(e) => setGravityY(Number(e.target.value))}
                     />
                 </label>
             </div>

@@ -83,9 +83,10 @@ export function UpdateParticleCountRenderer(newParticleCount){
     }
 }
 
-export function UpdateConfigValues(restitutionValue, paddingValue){
+export function UpdateConfigValues(restitutionValue, paddingValue, gravityValue){
     Config.RESTITUTION = restitutionValue;
     Config.PADDING = paddingValue;
+    Config.GRAVITY = gravityValue;
 
     ArrangeParticlePositions();
 }
