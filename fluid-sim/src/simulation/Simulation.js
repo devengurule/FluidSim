@@ -1,40 +1,71 @@
 import { particles } from "./ParticleManager";
 import { deltaTime } from "../rendering/Renderer";
 import { left, right, top, bottom } from "../rendering/Renderer";
-import { radius } from "./ParticleManager";
+import { Vector2 } from "./Vector2";
+import { Config } from "../config";
 
 export function Simulation(){
     if (particles.length <= 0) return;
 
-    for (let i = 0; i < particles.length; i++){
-        Gravity(particles[i]);
-        Collision(particles[i]);
+    for (const particle of particles){
+        ResetAcceleration(particle);
+
+        Gravity(particle);
+
+        WallCollision(particle);
+    }
+
+    // Update positions after all particles have updated their velocites
+    for (const particle of particles){
+        UpdateParticlePositions(particle);
     }
 }
 
 function Gravity(particle){
-    const gravity = 9.81;
-
-    const velocity = particle.velocity + gravity * deltaTime;
-    particle.velocity = velocity;
-
-    particle.pos(particle.x, particle.y + velocity);
+    particle.acceleration = particle.acceleration.add(Config.GRAVITY);
 }
 
-function Collision(particle) {
-    if (particle.x < left + radius) {
-        particle.pos(particle.x, left + radius);
+function WallCollision(particle) {
+    // leaving left side
+    if (particle.position.x < left + Config.RADIUS) {
+        particle.pos(new Vector2(left + Config.RADIUS, particle.position.y));
+        
+        const oppositeVelocity = new Vector2(particle.velocity.x * -Config.RESTITUTION, particle.velocity.y);
+        particle.velocity = oppositeVelocity;
     }
+    // Leaving right side
+    if (particle.position.x > right - Config.RADIUS) {
+        particle.pos(new Vector2(right - Config.RADIUS, particle.position.y));
+        
+        const oppositeVelocity = new Vector2(particle.velocity.x * -Config.RESTITUTION, particle.velocity.y);
+        particle.velocity = oppositeVelocity;
+    }
+    // Leaving top side
+    if (particle.position.y < top + Config.RADIUS) {
+        particle.pos(new Vector2(particle.position.x, top + Config.RADIUS));
 
-    if (particle.y > right - radius) {
-        particle.pos(particle.x, right - radius);
-    }
 
-    if (particle.y < top + radius) {
-        particle.pos(particle.x, top + radius);
+        const oppositeVelocity = new Vector2(particle.velocity.x, particle.velocity.y * -Config.RESTITUTION);
+        particle.velocity = oppositeVelocity;
     }
+    // Leaving bottom side
+    if (particle.position.y > bottom - Config.RADIUS) {
 
-    if (particle.y > bottom - radius) {
-        particle.pos(particle.x, bottom - radius);
+        particle.pos(new Vector2(particle.position.x, bottom - Config.RADIUS));
+
+        const oppositeVelocity = new Vector2(particle.velocity.x, particle.velocity.y * -Config.RESTITUTION);
+        particle.velocity = oppositeVelocity;
     }
+}
+
+function UpdateParticlePositions(particle){
+    particle.velocity = particle.velocity.add(particle.acceleration);
+
+    const position = particle.position.add(particle.velocity.multiply(deltaTime));
+
+    particle.pos(position);
+}
+
+function ResetAcceleration(particle){
+    particle.acceleration = Vector2.zero;
 }

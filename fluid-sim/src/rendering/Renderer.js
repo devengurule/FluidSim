@@ -3,6 +3,7 @@ import { particles } from "../simulation/ParticleManager";
 import { UpdateParticleList } from "../simulation/ParticleManager";
 import { ArrangeParticlePositions } from "../simulation/ParticleManager";
 import { Simulation } from "../simulation/Simulation";
+import { Config } from "../config";
 
 let app = null;
 let boundingBox = null;
@@ -82,6 +83,13 @@ export function UpdateParticleCountRenderer(newParticleCount){
     }
 }
 
+export function UpdateConfigValues(restitutionValue, paddingValue){
+    Config.RESTITUTION = restitutionValue;
+    Config.PADDING = paddingValue;
+
+    ArrangeParticlePositions();
+}
+
 export function destroyRenderer() {
     generation++;
 
@@ -105,7 +113,7 @@ export function UpdateBoundingBox(width, height){
 
     boundingBox.stroke({
         color: "#ff0000",
-        width: 2,
+        width: Config.THICKNESS,
         alignment: 0
     });
 

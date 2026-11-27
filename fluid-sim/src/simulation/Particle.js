@@ -1,27 +1,27 @@
 import { Graphics } from "pixi.js";
+import { Vector2 } from "./Vector2";
 
 export class Particle{
-    constructor(x, y, radius, velocity, mass){
-        this.x = x;
-        this.y = y;
+    constructor(position, radius, acceleration){
+        this.position = position;
         this.radius = radius;
-        this.velocity = velocity;
-        this.mass = mass;
+        this.acceleration = acceleration;
+
+        this.velocity = Vector2.zero;
 
         this.graphics = new Graphics();
 
         this.graphics.circle(0,0, this.radius);
         this.graphics.fill("#60a5fa")
 
-        this.graphics.x = x;
-        this.graphics.y = y;
+        this.graphics.x = position.x;
+        this.graphics.y = position.y;
     }
 
-    pos(x, y){
-        this.x = x;
-        this.y = y;
+    pos(position){
+        this.position = position;
 
-        this.graphics.x = this.x;
-        this.graphics.y = this.y;
+        this.graphics.x = position.x;
+        this.graphics.y = position.y;
     }
 }

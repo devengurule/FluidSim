@@ -1,17 +1,16 @@
 import { Particle } from "./Particle";
 import { boundingBoxWidth, boundingBoxHeight } from "../rendering/Renderer";
+import { Vector2 } from "./Vector2";
+import { Config } from "../config";
 
 export let particles = [];
-
-const padding = 2;
-export const radius = 5;
 
 export function UpdateParticleList(newParticleCount){
 
     if (newParticleCount > particles.length) {
         // Add particles to end of array
         for (let i = particles.length; i < newParticleCount; i++){
-            const particle = new Particle(0, 0, radius, 0, 1);
+            const particle = new Particle(Vector2.zero, Config.RADIUS, Vector2.zero);
             particles.push(particle);
         }
     }
@@ -33,8 +32,8 @@ export function ArrangeParticlePositions(){
 
     let x1 = 0;
     let y1 = 0;
-    const d = 2 * radius + padding;
-    const rowLength = Math.max(0, Math.floor(((boundingBoxWidth - (2 * padding) - (2 * radius)) / d) + 1));
+    const d = 2 * Config.RADIUS + Config.PADDING;
+    const rowLength = Math.max(0, Math.floor(((boundingBoxWidth - (2 * Config.PADDING) - (2 * Config.RADIUS)) / d) + 1));
     
     if (rowLength <= 0 || particles.length == 0) return;
     
@@ -54,7 +53,9 @@ export function ArrangeParticlePositions(){
         for(let j = 0; j < row.length; j++){
             x = x1 + d * j;
 
-            particles[i + j].pos(x + offsetX, y + offsetY);
+            const positionVector = new Vector2(x + offsetX, y + offsetY);
+
+            particles[i + j].pos(positionVector);
         }
     }
 }

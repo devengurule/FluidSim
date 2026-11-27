@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { useState } from 'react';
-import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation } from "../rendering/Renderer";
+import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation, UpdateConfigValues } from "../rendering/Renderer";
+import { Config } from "../config";
 
 function SimulationPage(){
     const containerRef = useRef(null);
@@ -9,6 +10,8 @@ function SimulationPage(){
     const [width, setWidth] = useState(0);
     const [height, setHeight] = useState(0);
     const [particleCount, setParticleCount] = useState(0);
+    const [padding, setPadding] = useState(Config.PADDING);
+    const [restitution, setRestitution] = useState(Config.RESTITUTION);
 
     useEffect(initalize, []);
 
@@ -16,12 +19,18 @@ function SimulationPage(){
 
     useEffect(UpdateParticleCount, [particleCount]);
 
+    useEffect(UpdateConfig, [restitution, padding])
+
     function UpdateBoundingBoxDimensions() {
         UpdateBoundingBox(width, height);
     }
 
     function UpdateParticleCount(){
         UpdateParticleCountRenderer(particleCount);
+    }
+
+    function UpdateConfig(){
+        UpdateConfigValues(restitution, padding)
     }
 
     function initalize(){
@@ -60,7 +69,9 @@ function SimulationPage(){
                         onChange={(e) => setHeight(Number(e.target.value))}
                     />
                 </label>
-
+            </div>
+            
+            <div>
                 <label>
                     Particle Count:
                     <input
@@ -71,8 +82,33 @@ function SimulationPage(){
                         onChange={(e) => setParticleCount(Number(e.target.value))}
                     />
                 </label>
+
+                <label>
+                    Padding:
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        value={padding}
+                        onChange={(e) => setPadding(Number(e.target.value))}
+                    />
+                </label>
             </div>
-            
+
+            <div>
+                <label>
+                    Restitution:
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="1"
+                        value={restitution}
+                        onChange={(e) => setRestitution(Number(e.target.value))}
+                    />
+                </label>
+            </div>
+
             <div>
                 <button onClick={StartSimulation} className="button">
                     Start
