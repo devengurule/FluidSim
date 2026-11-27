@@ -4,6 +4,7 @@ import { UpdateParticleList } from "../simulation/ParticleManager";
 import { ArrangeParticlePositions } from "../simulation/ParticleManager";
 import { Simulation } from "../simulation/Simulation";
 import { Config } from "../config";
+import { Vector2 } from "../simulation/Vector2";
 
 let app = null;
 let boundingBox = null;
@@ -83,12 +84,14 @@ export function UpdateParticleCountRenderer(newParticleCount){
     }
 }
 
-export function UpdateConfigValues(restitutionValue, paddingValue, gravityValue){
-    Config.RESTITUTION = restitutionValue;
+export function UpdateConfigStagingValues(paddingValue){
     Config.PADDING = paddingValue;
-    Config.GRAVITY = gravityValue;
 
     ArrangeParticlePositions();
+}
+export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue){
+    Config.RESTITUTION = restitutionValue;
+    Config.GRAVITY = new Vector2(gravityXValue, gravityYValue);
 }
 
 export function destroyRenderer() {

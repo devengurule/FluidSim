@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { useState } from 'react';
-import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation, UpdateConfigValues } from "../rendering/Renderer";
+import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation, UpdateConfigStagingValues, UpdateConfigSimulationValues } from "../rendering/Renderer";
 import { Config } from "../config";
 import { Vector2 } from "../simulation/Vector2";
 
@@ -16,15 +16,15 @@ function SimulationPage(){
     const [gravityX, setGravityX] = useState(Config.GRAVITY.x);
     const [gravityY, setGravityY] = useState(Config.GRAVITY.y);
 
-    const gravity = new Vector2(gravityX, gravityY);
-
     useEffect(initalize, []);
 
     useEffect(UpdateBoundingBoxDimensions, [width, height]);
 
     useEffect(UpdateParticleCount, [particleCount]);
 
-    useEffect(UpdateConfig, [restitution, padding])
+    useEffect(UpdateConfigStaging, [padding])
+
+    useEffect(UpdateConfigSimulation, [restitution, gravityX, gravityY])
 
     function UpdateBoundingBoxDimensions() {
         UpdateBoundingBox(width, height);
@@ -34,8 +34,12 @@ function SimulationPage(){
         UpdateParticleCountRenderer(particleCount);
     }
 
-    function UpdateConfig(){
-        UpdateConfigValues(restitution, padding, gravity)
+    function UpdateConfigStaging(){
+        UpdateConfigStagingValues(padding)
+    }
+
+    function UpdateConfigSimulation(){
+        UpdateConfigSimulationValues(restitution, gravityX, gravityY)
     }
 
     function initalize(){
@@ -116,18 +120,24 @@ function SimulationPage(){
                     Gravity X:
                     <input
                         type="number"
-                        step="0"
+                        step="any"
                         value={gravityX}
-                        onChange={(e) => setGravityX(Number(e.target.value))}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            setGravityX(val === "" ? "" : Number(val));
+                        }}
                     />
                 </label>
                 <label>
                     Gravity Y:
                     <input
                         type="number"
-                        step="0"
+                        step="any"
                         value={gravityY}
-                        onChange={(e) => setGravityY(Number(e.target.value))}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            setGravityY(val === "" ? "" : Number(val));
+                        }}
                     />
                 </label>
             </div>
