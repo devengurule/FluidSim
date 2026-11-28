@@ -89,9 +89,11 @@ export function UpdateConfigStagingValues(paddingValue){
 
     ArrangeParticlePositions();
 }
-export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue){
+export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue, pressureConstantValue, targetDensityValue){
     Config.RESTITUTION = restitutionValue;
     Config.GRAVITY = new Vector2(gravityXValue, gravityYValue);
+    Config.PRESSURE_CONSTANT = pressureConstantValue;
+    Config.TARGET_DENSITY = targetDensityValue;
 }
 
 export function destroyRenderer() {

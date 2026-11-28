@@ -6,7 +6,10 @@ export const Config = {
     MASS: 1,
     PADDING: 2,
     RADIUS: 5,
-    THICKNESS: 7
+    SMOOTHING_RADIUS: 20,
+    THICKNESS: 7,
+    PRESSURE_CONSTANT: 0,
+    TARGET_DENSITY: 0
 }
 
 

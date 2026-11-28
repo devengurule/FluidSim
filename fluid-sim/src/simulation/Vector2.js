@@ -36,15 +36,34 @@ export class Vector2{
         return new Vector2(this.x + other.x, this.y + other.y);
     }
 
+    direction(other){
+        return new Vector2(other.x - this.x, other.y - this.y);
+    }
+
     multiply(scalar){
         return new Vector2(this.x * scalar, this.y * scalar);
     }
 
-    get normalized(){
+    distance(other){
+        const xComponent = (other.x - this.x) ** 2;
+        const yComponent = (other.y - this.y) ** 2;
+
+        const distance = Math.sqrt(xComponent ** 2 + yComponent ** 2);
+
+        return distance;
+    }
+
+    get magnitude(){
         const xSqr = Math.pow(this.x, 2);
         const ySqr = Math.pow(this.y, 2);
 
         const magnitude = Math.sqrt(xSqr + ySqr);
+
+        return magnitude;
+    }
+
+    get normalized(){
+        const magnitude = this.magnitude;
 
         if (magnitude === 0) return new Vector2(0, 0);
 
