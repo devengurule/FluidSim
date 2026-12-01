@@ -8,8 +8,7 @@ export class Particle{
         this.acceleration = acceleration;
 
         this.velocity = Vector2.zero;
-        this.localPressure = 0;
-        this.localDensity = 0;
+        this.density = 0;
 
         this.graphics = new Graphics();
 

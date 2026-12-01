@@ -8,11 +8,7 @@ export function Simulation(){
     if (particles.length <= 0) return;
 
     for (const particle of particles){
-        LocalDensities(particle);
-    }
-
-    for (const particle of particles){
-        LocalPressures(particle);
+        CalculateDensity(particle);
     }
 
     for (const particle of particles){
@@ -70,7 +66,7 @@ function WallCollision(particle) {
 }
 
 function UpdateParticlePositions(particle){
-    particle.velocity = particle.velocity.add(particle.acceleration);
+    particle.velocity = particle.velocity.add(particle.acceleration.multiply(deltaTime));
 
     const position = particle.position.add(particle.velocity.multiply(deltaTime));
 
@@ -81,49 +77,58 @@ function ResetAcceleration(particle){
     particle.acceleration = Vector2.zero;
 }
 
-function LocalDensities(particle){
-    particle.localDensity = Density(particle);
-}
-
-function LocalPressures(particle){
-    particle.localPressure = Pressure(particle);
+function CalculateDensity(particle){
+    particle.density = Density(particle);
 }
 
 function PressureAcceleration(particle){
     let totalAcceleration = Vector2.zero;
 
     for (const other of particles){
-        const displacement = other.position.direction(particle.position);
+        
+        if (other === particle) continue;
 
-        console.log(displacement.x + ", " + displacement.y);
+        let direction = other.position.subtract(particle.position);
+        const distance = direction.magnitude;
 
-        const kernelGradient = SmoothingKernelGradient(displacement, Config.SMOOTHING_RADIUS);
+        if (distance > Config.SMOOTHING_RADIUS) continue;
 
-        const particleComponent = particle.localPressure / particle.localDensity ** 2;
-        const otherComponent = other.localPressure / other.localDensity ** 2;
+        const distanceRatio = 1 - (distance / Config.SMOOTHING_RADIUS);
 
-        const acceleration = kernelGradient.multiply(-Config.MASS * (particleComponent + otherComponent));
+        if (particle.position.equal(other.position)){
+            direction = RandomDirection();
+        }
+
+        let kernelInfluenceSlope = 0;
+
+        if (distanceRatio > Config.KERNEL_SWITCH_DISTANCE_RATIO){
+            kernelInfluenceSlope = SpikyKernelGradient(distance, Config.SMOOTHING_RADIUS, Config.SPIKY_STRENGTH);
+        }
+        else{
+            kernelInfluenceSlope = SmoothingKernelGradient(distance, Config.SMOOTHING_RADIUS);
+        }
+        
+        const density = other.density;
+
+        const forceMagnitude = (DensityToPressure(density) * kernelInfluenceSlope * Config.MASS) / density ** 2;
+
+        const acceleration = direction.normalized.multiply(forceMagnitude);
 
         totalAcceleration = totalAcceleration.add(acceleration);
     }
 
-    
-
     return totalAcceleration;
 }
 
-function SmoothingKernelGradient(displacement, radius){
-    if (displacement.magnitude >= radius) return Vector2.zero;
+function SmoothingKernelGradient(distance, radius){
+    if (distance >= radius) return 0;
 
-    const r = displacement.magnitude;
-    const h = radius;
-
-    const a = (-24 * r) / (Math.PI * h ** 4);
-    const b = (1 - (r ** 2 / h ** 2)) ** 2
+    const a = (-24 * distance) / (Math.PI * radius ** 4);
+    const b = (1 - (distance ** 2 / radius ** 2)) ** 2
 
     const slope = a * b;
-
-    return displacement.normalized.multiply(slope);
+    
+    return slope;
 }
 
 function SmoothingKernel(distance, radius){
@@ -139,6 +144,19 @@ function SmoothingKernel(distance, radius){
     return finalWeight;
 }
 
+function SpikyKernelGradient(distance, radius, strength){
+    if (distance >= radius) return 0;
+    
+    const numerator = -strength * (strength + 1) * (strength + 2);
+    const denominator = 2 * Math.PI * radius ** (strength + 2);
+
+    const c = numerator / denominator;
+
+    const a = (radius - distance) ** (strength - 1);
+
+    return c * a;
+}
+
 function Density(particle){
     let totalDensity = 0;
     
@@ -152,9 +170,20 @@ function Density(particle){
     return totalDensity;
 }
 
-function Pressure(particle){
-    const a = particle.localDensity - Config.TARGET_DENSITY;
+function DensityToPressure(density){
+    const a = density - Config.TARGET_DENSITY;
     const b = Config.PRESSURE_CONSTANT * a;
 
     return Math.max(0, b);
+}
+
+function RandomDirection(){
+    const x = RandomRange(-1, 1);
+    const y = RandomRange(-1, 1);
+
+    return new Vector2(x, y).normalized;
+}
+
+function RandomRange(min, max){
+    return Math.random() * (max - min) + min;
 }

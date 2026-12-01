@@ -36,8 +36,8 @@ export class Vector2{
         return new Vector2(this.x + other.x, this.y + other.y);
     }
 
-    direction(other){
-        return new Vector2(other.x - this.x, other.y - this.y);
+    subtract(other){
+        return new Vector2(this.x - other.x, this.y - other.y);
     }
 
     multiply(scalar){
@@ -45,12 +45,13 @@ export class Vector2{
     }
 
     distance(other){
-        const xComponent = (other.x - this.x) ** 2;
-        const yComponent = (other.y - this.y) ** 2;
-
-        const distance = Math.sqrt(xComponent ** 2 + yComponent ** 2);
-
+        const distance = Math.hypot(other.x - this.x, other.y - this.y);
         return distance;
+    }
+
+    equal(other){
+        if (this.x === other.x && this.y === other.y) return true;
+        return false;
     }
 
     get magnitude(){

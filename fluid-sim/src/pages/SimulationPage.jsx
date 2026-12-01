@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { useState } from 'react';
 import { initializeRenderer, destroyRenderer, UpdateBoundingBox, UpdateParticleCountRenderer, StartSimulation, PauseSimulation, UpdateConfigStagingValues, UpdateConfigSimulationValues } from "../rendering/Renderer";
 import { Config } from "../config";
-import { Vector2 } from "../simulation/Vector2";
 
 function SimulationPage(){
     const containerRef = useRef(null);
