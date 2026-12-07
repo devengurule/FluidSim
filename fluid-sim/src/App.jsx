@@ -9,8 +9,7 @@ function App(){
   return(
     <BrowserRouter>
       <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/simulation" element={<SimulationPage />} />
+          <Route path="/" element={<SimulationPage />} />
       </Routes>
     </BrowserRouter>
   );

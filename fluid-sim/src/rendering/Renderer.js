@@ -69,7 +69,7 @@ export async function initializeRenderer(container){
 
     app.ticker.add(Update);
 
-    UpdateBoundingBox(0, 0);
+    UpdateBoundingBox(200, 200);
 }
 
 export function UpdateParticleCountRenderer(newParticleCount){
@@ -90,11 +90,12 @@ export function UpdateConfigStagingValues(paddingValue){
     ArrangeParticlePositions();
 }
 
-export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue, pressureConstantValue, targetDensityValue){
+export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue, pressureConstantValue, targetDensityValue, viscosityValue){
     Config.RESTITUTION = restitutionValue;
     Config.GRAVITY = new Vector2(gravityXValue, gravityYValue);
     Config.PRESSURE_CONSTANT = pressureConstantValue;
     Config.TARGET_DENSITY = targetDensityValue;
+    Config.VISCOSITY = viscosityValue;
 }
 
 export function destroyRenderer() {

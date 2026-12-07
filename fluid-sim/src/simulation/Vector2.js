@@ -44,6 +44,12 @@ export class Vector2{
         return new Vector2(this.x * scalar, this.y * scalar);
     }
 
+    divide(scalar){
+        if (scalar === 0) throw new Error("Cannot divide by zero");
+
+        return new Vector2(this.x / scalar, this.y / scalar);
+    }
+
     distance(other){
         const distance = Math.hypot(other.x - this.x, other.y - this.y);
         return distance;

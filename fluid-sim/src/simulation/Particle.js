@@ -17,6 +17,8 @@ export class Particle{
 
         this.graphics.x = position.x;
         this.graphics.y = position.y;
+
+        this.viscosityVelocity = Vector2.zero;
     }
 
     pos(position){

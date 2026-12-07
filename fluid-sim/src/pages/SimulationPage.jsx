@@ -7,8 +7,8 @@ import { Config } from "../config";
 function SimulationPage(){
     const containerRef = useRef(null);
 
-    const [width, setWidth] = useState(0);
-    const [height, setHeight] = useState(0);
+    const [width, setWidth] = useState(200);
+    const [height, setHeight] = useState(200);
     const [particleCount, setParticleCount] = useState(0);
     const [padding, setPadding] = useState(Config.PADDING);
     const [restitution, setRestitution] = useState(Config.RESTITUTION);
@@ -16,7 +16,8 @@ function SimulationPage(){
     const [gravityY, setGravityY] = useState(Config.GRAVITY.y);
     const [pressureConstant, setPressureConstant] = useState(Config.PRESSURE_CONSTANT);
     const [targetDensity, setTargetDensity] = useState(Config.TARGET_DENSITY);
-
+    const [viscosity, setViscosity] = useState(Config.VISCOSITY);
+    
     useEffect(initalize, []);
 
     useEffect(UpdateBoundingBoxDimensions, [width, height]);
@@ -25,7 +26,7 @@ function SimulationPage(){
 
     useEffect(UpdateConfigStaging, [padding]);
 
-    useEffect(UpdateConfigSimulation, [restitution, gravityX, gravityY, pressureConstant, targetDensity]);
+    useEffect(UpdateConfigSimulation, [restitution, gravityX, gravityY, pressureConstant, targetDensity, viscosity]);
 
     function UpdateBoundingBoxDimensions() {
         UpdateBoundingBox(width, height);
@@ -40,7 +41,7 @@ function SimulationPage(){
     }
 
     function UpdateConfigSimulation(){
-        UpdateConfigSimulationValues(restitution, gravityX, gravityY, pressureConstant, targetDensity);
+        UpdateConfigSimulationValues(restitution, gravityX, gravityY, pressureConstant, targetDensity, viscosity);
     }
 
     function initalize(){
@@ -183,6 +184,18 @@ function SimulationPage(){
                         }}
                     />
                 </label>
+                <label>
+                    Viscosity:
+                    <input
+                        type="number"
+                        step="0.1"
+                        value={viscosity}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            setViscosity(val === "" ? "" : Number(val));
+                        }}
+                    />
+                </label>
             </div>
             
             <div>
@@ -195,9 +208,9 @@ function SimulationPage(){
             </div>
             
 
-            <Link to="/" className="button">
+            {/* <Link to="/" className="button">
                 &larr; Go to Home
-            </Link>
+            </Link> */}
         </div>
     )
 }
