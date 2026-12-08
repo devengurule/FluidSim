@@ -21,11 +21,6 @@ export function Simulation(){
         TotalAcceleration(particle);
     }
 
-    for (const particle of particles){
-        // Calculate the viscosity for a particle
-        Viscosity(particle);
-    }
-
     // Update positions after all particles have updated their velocites
     for (const particle of particles){
         ResolveVelocity(particle);
@@ -134,26 +129,20 @@ function PressureAcceleration(particle){
         const acceleration = direction.normalized.multiply(forceMagnitude);
 
         totalAcceleration = totalAcceleration.add(acceleration);
+
+        Viscosity(particle, other, distance);
     }
 
     return totalAcceleration;
 }
 
-function Viscosity(particle){
-    for (const other of particles){
-        if (other === particle) continue;
+function Viscosity(particle1, particle2, distance){
 
-        const distance = other.position.subtract(particle.position).magnitude;
+    const influence = SmoothingKernel(Math.abs(distance), Config.SMOOTHING_RADIUS);
+    const velcocityDifference = particle2.velocity.subtract(particle1.velocity);
+    const sharedVelocity = velcocityDifference.divide(2).multiply(Config.VISCOSITY * influence);
 
-        if (Math.abs(distance) > Config.SMOOTHING_RADIUS) continue;
-
-        const influence = SmoothingKernel(Math.abs(distance), Config.SMOOTHING_RADIUS);
-        const velcocityDifference = other.velocity.subtract(particle.velocity);
-        const sharedVelocity = velcocityDifference.divide(2).multiply(Config.VISCOSITY * influence);
-
-        particle.viscosityVelocity = particle.viscosityVelocity.add(sharedVelocity);
-        console.log(particle.viscosityVelocity);
-    }
+    particle1.viscosityVelocity = particle1.viscosityVelocity.add(sharedVelocity);
 }
 
 function SmoothingKernel(distance, radius){
