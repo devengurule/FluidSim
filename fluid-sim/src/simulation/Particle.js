@@ -13,7 +13,7 @@ export class Particle{
         this.graphics = new Graphics();
 
         this.graphics.circle(0,0, this.radius);
-        this.graphics.fill("#60a5fa")
+        this.graphics.fill("#00a2ff")
 
         this.graphics.x = position.x;
         this.graphics.y = position.y;

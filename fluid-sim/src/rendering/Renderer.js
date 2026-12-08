@@ -120,7 +120,7 @@ export function UpdateBoundingBox(width, height){
     boundingBox.rect(-width / 2, -height / 2, width, height);
 
     boundingBox.stroke({
-        color: "#ff0000",
+        color: "#0070a3",
         width: Config.THICKNESS,
         alignment: 0
     });
