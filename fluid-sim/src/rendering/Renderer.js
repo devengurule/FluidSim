@@ -92,7 +92,7 @@ export function UpdateConfigStagingValues(paddingValue){
 
 export function UpdateConfigSimulationValues(restitutionValue, gravityXValue, gravityYValue, pressureConstantValue, targetDensityValue, viscosityValue){
     Config.RESTITUTION = restitutionValue;
-    Config.GRAVITY = new Vector2(gravityXValue, gravityYValue);
+    Config.GRAVITY = new Vector2(gravityXValue === "" ? 0 : gravityXValue, gravityYValue === "" ? 0 : gravityYValue);
     Config.PRESSURE_CONSTANT = pressureConstantValue;
     Config.TARGET_DENSITY = targetDensityValue;
     Config.VISCOSITY = viscosityValue;

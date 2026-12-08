@@ -54,8 +54,6 @@ function SimulationPage(){
         <div className="container">
             <h1>Fluid Simulation</h1>
 
-            <p>Welcome to the simulation!</p>
-
             <div ref={containerRef}></div>
 
             <div>
